@@ -9,11 +9,11 @@ export default {
       // Accent: cobalt blue with a cyan edge ("flow"), income mint, expense coral.
       colors: {
         slate, fg: v('fg'), page: v('page'),
-        indigo: { 100: '#dbe8ff', 300: '#9ec5ff', 400: '#5b9bff', 500: '#2f6df6', 600: '#2457d6', 700: '#1b45ad' },
-        violet: { 300: '#7de3f4', 500: '#06b6d4', 600: '#0891b2', 700: '#0e7490' },
-        purple: { 700: '#0b1f4d' },
+        indigo: { 100: '#f6ecd0', 300: '#ecdcb0', 400: '#e0c882', 500: '#c9a24d', 600: '#a98433', 700: '#8a6a24' },
+        violet: { 300: '#9fe2cc', 500: '#3fae93', 600: '#2f8f78', 700: '#256f5e' },
+        purple: { 700: '#2a1c3a' },
       },
-      fontFamily: { display: ['"Space Grotesk Variable"', 'Inter', 'system-ui', 'sans-serif'], sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'system-ui', 'sans-serif'] },
+      fontFamily: { sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'system-ui', 'sans-serif'] },
     },
   },
   plugins: [],

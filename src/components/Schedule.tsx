@@ -15,8 +15,8 @@ export function Schedule({ lessons, onAdd, onEdit, onStatus }: Props) {
   return (
     <section>
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="text-base font-semibold text-fg">{tr('Πρόγραμμα')}</h2>
-        <button onClick={onAdd} className="flex items-center gap-1 rounded-full bg-indigo-500/20 px-3 py-1.5 text-sm text-indigo-300 active:scale-95">
+        <h2 className="serif text-lg font-medium italic text-[color:var(--champagne)]">{tr('Πρόγραμμα')}</h2>
+        <button onClick={onAdd} className="flex items-center gap-1 rounded-full border border-[color:var(--hair)] px-3 py-1.5 text-sm text-indigo-300 active:scale-95">
           <Plus size={16} /> {tr('Έξτρα ραντεβού')}</button>
       </div>
 
@@ -34,11 +34,11 @@ export function Schedule({ lessons, onAdd, onEdit, onStatus }: Props) {
               <div className={`rounded-2xl border p-3.5 ${done ? 'border-emerald-500/30 bg-emerald-500/10' : cancelled ? 'border-rose-500/20 bg-slate-800/40 opacity-70' : 'border-fg/5 bg-slate-800/70'}`}>
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-xs font-medium text-indigo-300">{l.time}</p>
+                    <p className="serif num text-sm font-medium text-indigo-300">{l.time}</p>
                     <p className={`truncate font-semibold text-fg ${cancelled ? 'line-through' : ''}`}>{l.student}</p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-emerald-300">{money(l.fee)}</span>
+                    <span className="serif num text-[17px] font-medium text-[#5fd3b0]">{money(l.fee)}</span>
                     <button onClick={() => onEdit(l)} aria-label={tr('Επεξεργασία')} className="rounded-full bg-fg/5 p-1.5 text-slate-400 active:scale-95">
                       <Pencil size={14} />
                     </button>

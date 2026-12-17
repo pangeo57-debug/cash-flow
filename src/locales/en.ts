@@ -1,6 +1,8 @@
 // Keys are the Greek source strings; values are the EN translations.
 const dict: Record<string, string> = {
   'Μέρα': 'Day',
+  'Σήμερα': 'Today',
+  'Προσθήκη': 'Add',
   'Εβδομάδα': 'Week',
   'Στατιστικά': 'Statistics',
   'Συνολικά': 'Overall',
