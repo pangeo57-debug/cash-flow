@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1b3d"/><stop offset="1" stop-color="#070b18"/></linearGradient>
+    <linearGradient id="up" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#6ee7b7"/></linearGradient>
+    <linearGradient id="dn" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#34d399" stop-opacity=".28"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="230" fill="url(#glow)"/>
+  <!-- flow in (green, top arc, clockwise) -->
+  <path d="M96 256 A160 160 0 0 1 392 170" fill="none" stroke="url(#up)" stroke-width="40" stroke-linecap="round"/>
+  <path d="M352 110 L430 164 L338 214 Z" fill="#6ee7b7" stroke="#6ee7b7" stroke-width="14" stroke-linejoin="round"/>
+  <!-- flow out (blue, bottom arc) -->
+  <path d="M416 256 A160 160 0 0 1 120 342" fill="none" stroke="url(#dn)" stroke-width="40" stroke-linecap="round"/>
+  <path d="M160 402 L82 348 L174 298 Z" fill="#6366f1" stroke="#6366f1" stroke-width="14" stroke-linejoin="round"/>
+  <!-- coin -->
+  <circle cx="256" cy="256" r="84" fill="#0b1226" stroke="#e8eefc" stroke-width="10"/>
+  <text x="256" y="290" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="100" text-anchor="middle" fill="#f8fafc">€</text>
+</svg>
