@@ -129,3 +129,26 @@ main .bg-slate-800\/70, main .bg-slate-800\/40 { background: rgb(var(--slate-800
 .sheet-in { border-color: var(--ink2) !important; border-radius: 14px !important; }
 .sheet-in > div:first-child { background: var(--ink2); opacity: .5; border-radius: 2px; }
 @media (prefers-reduced-motion: reduce) { .note .guil path { animation: none; stroke-dashoffset: 0; } .plus-menu, .plus-menu button { animation: none; } }
+
+/* ---- one language for every screen ---- */
+main h1, main h2 { font-family: "Noto Serif Display Variable", Georgia, serif; font-weight: 600; color: var(--ink); }
+main h1 { font-size: 26px; line-height: 1.1; }
+main .rounded-2xl, main .rounded-3xl { border-radius: 8px; }
+main .rounded-xl { border-radius: 6px; }
+main .bg-slate-800, main .bg-slate-900 { border: 1px solid var(--tint); }
+main .bg-slate-800.rounded-full, main .bg-slate-800.rounded-full:active { border-color: var(--tint); }
+main .tabular, main .text-emerald-300, main .text-emerald-400 { color: var(--income); }
+main .text-rose-300, main .text-rose-400 { color: var(--vermilion); }
+main .bg-emerald-400 { background: var(--income); } main .bg-emerald-500 { background: var(--income); }
+main [class*="bg-indigo-500"].rounded-full, main [class*="bg-indigo-500"].rounded-xl { border-radius: 6px; }
+/* the week: ticket per day */
+.wk-day { display: grid; grid-template-columns: 58px 1fr; gap: 12px; padding: 12px; border: 1px solid var(--tint); border-radius: 8px; background: rgb(var(--slate-900) / .55); position: relative; }
+:root.light .wk-day { background: #fff; }
+.wk-day.today { border-color: var(--ink2); box-shadow: inset 0 0 0 3px rgb(var(--page)), inset 0 0 0 4px var(--tint); }
+.wk-day .dn { font-family: "Noto Serif Display Variable", Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1; color: var(--ink); font-variant-numeric: lining-nums; }
+.wk-day .dw { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); }
+.wk-day .dt { font-family: "JetBrains Mono Variable", monospace; font-size: 10.5px; color: var(--income); margin-top: 6px; }
+.wk-day.today .dw { color: var(--vermilion); }
+.gauge { height: 6px; border-radius: 1px; background: var(--tint); overflow: hidden; position: relative; }
+.gauge i { display: block; height: 100%; background: var(--income); }
+.gauge::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 9px, rgb(var(--page)) 9px 10px); }

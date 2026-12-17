@@ -9,6 +9,10 @@ import { catLabel, findCategory } from '../constants'
 import { RangePicker } from './RangePicker'
 import { locale, tr, useLang } from '../i18n'
 
+const INCOME = 'var(--income)'
+const EXPENSE = 'var(--vermilion)'
+const INK = 'var(--ink)'
+
 export function Analytics({ data, anchor: initialAnchor, isLight }: { data: AppData; anchor: string; isLight: boolean }) {
   const tooltipStyle = isLight
     ? { background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, color: '#0f172a' }
@@ -250,7 +254,7 @@ export function Analytics({ data, anchor: initialAnchor, isLight }: { data: AppD
                 <YAxis stroke="#64748b" fontSize={11} tickLine={false} axisLine={false} />
                 <Tooltip contentStyle={tooltipStyle} cursor={cursor} formatter={(v: number) => money(v)} />
                 <Bar dataKey="income" name={tr('Έσοδα')} radius={[6, 6, 0, 0]}>
-                  {s.lessonWeekday.map((d, i) => <Cell key={i} fill={d.income === Math.max(...s.lessonWeekday.map((x) => x.income)) ? '#34d399' : '#818cf8'} />)}
+                  {s.lessonWeekday.map((d, i) => <Cell key={i} fill={d.income === Math.max(...s.lessonWeekday.map((x) => x.income)) ? INCOME : INK} />)}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
@@ -263,7 +267,7 @@ export function Analytics({ data, anchor: initialAnchor, isLight }: { data: AppD
                   <YAxis stroke="#64748b" fontSize={11} tickLine={false} axisLine={false} />
                   <Tooltip contentStyle={tooltipStyle} cursor={cursor} formatter={(v: number) => money(v)} />
                   <Bar dataKey="income" name={tr('Έσοδα')} radius={[6, 6, 0, 0]}>
-                    {s.lessonHour.map((d, i) => <Cell key={i} fill={d.income === Math.max(...s.lessonHour.map((x) => x.income)) ? '#34d399' : '#818cf8'} />)}
+                    {s.lessonHour.map((d, i) => <Cell key={i} fill={d.income === Math.max(...s.lessonHour.map((x) => x.income)) ? INCOME : INK} />)}
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
@@ -336,9 +340,9 @@ export function Analytics({ data, anchor: initialAnchor, isLight }: { data: AppD
                 <XAxis dataKey="label" stroke="#64748b" fontSize={11} tickLine={false} axisLine={false} interval="preserveStartEnd" />
                 <YAxis stroke="#64748b" fontSize={11} tickLine={false} axisLine={false} />
                 <Tooltip contentStyle={tooltipStyle} cursor={cursor} formatter={(v: number) => money(v)} labelFormatter={(_, p) => (p?.[0]?.payload?.date ? formatShort(p[0].payload.date) : '')} />
-                <Bar dataKey="income" name={tr('Έσοδα')} fill="#34d399" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="expense" name={tr('Έξοδα')} fill="#fb7185" radius={[4, 4, 0, 0]} />
-                <Line dataKey="cum" name={tr('Σωρευτικό καθαρό')} stroke="#818cf8" strokeWidth={2.5} dot={false} type="monotone" />
+                <Bar dataKey="income" name={tr('Έσοδα')} fill={INCOME} radius={[4, 4, 0, 0]} />
+                <Bar dataKey="expense" name={tr('Έξοδα')} fill={EXPENSE} radius={[4, 4, 0, 0]} />
+                <Line dataKey="cum" name={tr('Σωρευτικό καθαρό')} stroke={INK} strokeWidth={2.5} dot={false} type="monotone" />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
@@ -414,8 +418,8 @@ export function Analytics({ data, anchor: initialAnchor, isLight }: { data: AppD
                 <XAxis dataKey="day" stroke="#64748b" fontSize={11} tickLine={false} axisLine={false} />
                 <YAxis stroke="#64748b" fontSize={11} tickLine={false} axisLine={false} />
                 <Tooltip contentStyle={tooltipStyle} cursor={cursor} formatter={(v: number) => money(v)} />
-                <Bar dataKey="income" name={tr('Έσοδα')} fill="#34d399" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="expense" name={tr('Έξοδα')} fill="#fb7185" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="income" name={tr('Έσοδα')} fill={INCOME} radius={[6, 6, 0, 0]} />
+                <Bar dataKey="expense" name={tr('Έξοδα')} fill={EXPENSE} radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

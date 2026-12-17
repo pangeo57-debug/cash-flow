@@ -10,6 +10,10 @@ import { locale, tr, useLang } from '../i18n'
 
 const fmtSigned = (n: number) => `${n >= 0 ? '+' : '−'}${money(Math.abs(n))}`
 
+const INCOME = 'var(--income)'
+const EXPENSE = 'var(--vermilion)'
+const INK = 'var(--ink)'
+
 export function Overall({ data, isLight }: { data: AppData; isLight: boolean }) {
   const lang = useLang()
   const [range, setRange] = useState<RangeKey>('3M')
@@ -33,7 +37,7 @@ export function Overall({ data, isLight }: { data: AppData; isLight: boolean }) 
   const point = hover !== null ? o.series[hover] : o.series[o.series.length - 1]
   const change = point.balance // cumulative profit from the start of the range up to this point
   const up = change >= 0
-  const color = up ? '#34d399' : '#fb7185'
+  const color = up ? INCOME : EXPENSE
   const long = o.series.length > 120
   const label = (d: string) => parseISO(d).toLocaleDateString(locale(), long ? { month: 'short', year: '2-digit' } : { day: 'numeric', month: 'short' })
 
@@ -98,9 +102,9 @@ export function Overall({ data, isLight }: { data: AppData; isLight: boolean }) 
               <XAxis dataKey="label" stroke="#64748b" fontSize={11} tickLine={false} axisLine={false} />
               <YAxis stroke="#64748b" fontSize={11} tickLine={false} axisLine={false} />
               <Tooltip contentStyle={tooltipStyle} formatter={(v: number) => money(v)} cursor={{ fill: isLight ? 'rgba(15,23,42,.05)' : 'rgba(255,255,255,.04)' }} />
-              <Bar dataKey="income" name={tr('Έσοδα')} fill="#34d399" radius={[4, 4, 0, 0]} />
-              <Bar dataKey="expense" name={tr('Έξοδα')} fill="#fb7185" radius={[4, 4, 0, 0]} />
-              <Line dataKey="net" name={tr('Καθαρό')} stroke="#818cf8" strokeWidth={2.5} dot={{ r: 3 }} type="monotone" />
+              <Bar dataKey="income" name={tr('Έσοδα')} fill={INCOME} radius={[4, 4, 0, 0]} />
+              <Bar dataKey="expense" name={tr('Έξοδα')} fill={EXPENSE} radius={[4, 4, 0, 0]} />
+              <Line dataKey="net" name={tr('Καθαρό')} stroke={INK} strokeWidth={2.5} dot={{ r: 3 }} type="monotone" />
             </ComposedChart>
           </ResponsiveContainer>
         </div>
@@ -119,8 +123,8 @@ export function Overall({ data, isLight }: { data: AppData; isLight: boolean }) 
                 <XAxis dataKey="label" stroke="#64748b" fontSize={10} tickLine={false} axisLine={false} />
                 <YAxis stroke="#64748b" fontSize={11} tickLine={false} axisLine={false} />
                 <Tooltip contentStyle={tooltipStyle} formatter={(v: number) => money(v)} cursor={{ fill: isLight ? 'rgba(15,23,42,.05)' : 'rgba(255,255,255,.04)' }} />
-                <Bar dataKey="income" name={tr('Έσοδα')} fill="#34d399" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="expense" name={tr('Έξοδα')} fill="#fb7185" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="income" name={tr('Έσοδα')} fill={INCOME} radius={[4, 4, 0, 0]} />
+                <Bar dataKey="expense" name={tr('Έξοδα')} fill={EXPENSE} radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -164,7 +168,7 @@ export function Overall({ data, isLight }: { data: AppData; isLight: boolean }) 
                 <XAxis dataKey="label" stroke="#64748b" fontSize={11} tickLine={false} axisLine={false} />
                 <YAxis stroke="#64748b" fontSize={11} tickLine={false} axisLine={false} allowDecimals={false} />
                 <Tooltip contentStyle={tooltipStyle} cursor={{ fill: isLight ? 'rgba(15,23,42,.05)' : 'rgba(255,255,255,.04)' }} formatter={(v: number) => v} />
-                <Bar dataKey="done" name={tr('Έγιναν')} stackId="c" fill="#34d399" />
+                <Bar dataKey="done" name={tr('Έγιναν')} stackId="c" fill={INCOME} />
                 <Bar dataKey="cancelled" name={tr('Ακυρώθηκαν')} stackId="c" fill="#f59e0b" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>

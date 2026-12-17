@@ -34,13 +34,16 @@ export function Week({ from, to, setRange, lessons, slots, onOpenDay, onAddSlot,
 
   return (
     <div className="space-y-6">
-      <header className="flex items-center justify-between">
-        <button onClick={() => setRange(addDays(from, -span), addDays(to, -span))} aria-label={tr('Προηγούμενη εβδομάδα')} className="rounded-full bg-slate-800 p-2 active:scale-95"><ChevronLeft size={18} /></button>
-        <button onClick={() => setRange(calendarWeek.from, calendarWeek.to)} className="text-center">
-          <p className="text-base font-semibold text-fg">{formatShort(from)} – {formatShort(to)}</p>
-          <p className="text-xs text-slate-400">{tr('{0} ραντεβού · {1} / {2}', weekLessons.length, money(paid), money(expected))}</p>
+      <header className="daybar">
+        <button onClick={() => setRange(calendarWeek.from, calendarWeek.to)} className="text-left">
+          <p className="nowline">{tr('Εβδομάδα')} · {weekLessons.length}</p>
+          <p className="date mt-1">{formatShort(from)} – {formatShort(to)}</p>
+          <p className="mono mt-1 text-xs text-[color:var(--ink2)]">{tr('{0} ραντεβού · {1} / {2}', weekLessons.length, money(paid), money(expected))}</p>
         </button>
-        <button onClick={() => setRange(addDays(from, span), addDays(to, span))} aria-label={tr('Επόμενη εβδομάδα')} className="rounded-full bg-slate-800 p-2 active:scale-95"><ChevronRight size={18} /></button>
+        <div className="flex gap-2 pb-1">
+          <button onClick={() => setRange(addDays(from, -span), addDays(to, -span))} aria-label={tr('Προηγούμενη εβδομάδα')} className="chip-btn"><ChevronLeft size={18} /></button>
+          <button onClick={() => setRange(addDays(from, span), addDays(to, span))} aria-label={tr('Επόμενη εβδομάδα')} className="chip-btn"><ChevronRight size={18} /></button>
+        </div>
       </header>
 
       <div className="space-y-2">
@@ -53,10 +56,8 @@ export function Week({ from, to, setRange, lessons, slots, onOpenDay, onAddSlot,
 
       {expected > 0 && (
         <div>
-          <div className="h-2 overflow-hidden rounded-full bg-slate-800">
-            <div className="h-full rounded-full bg-emerald-400 transition-all" style={{ width: `${Math.min(100, (paid / expected) * 100)}%` }} />
-          </div>
-          <p className="mt-1 text-right text-xs text-slate-400">{tr('Εκκρεμούν {0}', money(expected - paid))}</p>
+          <div className="gauge"><i style={{ width: `${Math.min(100, (paid / expected) * 100)}%` }} /></div>
+          <p className="mono mt-1 text-right text-xs text-[color:var(--ink2)]">{tr('Εκκρεμούν {0}', money(expected - paid))}</p>
         </div>
       )}
 
@@ -64,11 +65,11 @@ export function Week({ from, to, setRange, lessons, slots, onOpenDay, onAddSlot,
         {days.map((d) => {
           const ls = lessons.filter((l) => l.date === d).sort((a, b) => a.time.localeCompare(b.time))
           return (
-            <div key={d} className={`flex gap-3 rounded-2xl border p-3 lg:flex-col lg:gap-2 ${d === today ? 'border-indigo-400/50 bg-indigo-500/10' : 'border-white/5 bg-slate-800/60'}`}>
-              <button onClick={() => onOpenDay(d)} aria-label={tr('Άνοιγμα ημέρας')} className="w-12 shrink-0 self-stretch rounded-xl text-center lg:flex lg:w-full lg:items-baseline lg:gap-1.5 lg:self-auto lg:px-1 active:scale-95 active:bg-fg/5">
-                <p className="text-xs text-slate-400 lg:order-1">{weekdaysShort()[weekdayIndex(d)]}</p>
-                <p className="text-lg font-bold text-fg lg:order-2">{Number(d.slice(8))}</p>
-                {dayTotal(ls) > 0 && <p className="text-[10px] text-slate-400 lg:order-3 lg:ml-auto">{money(dayTotal(ls))}</p>}
+            <div key={d} className={`wk-day lg:flex lg:flex-col ${d === today ? 'today' : ''}`}>
+              <button onClick={() => onOpenDay(d)} aria-label={tr('Άνοιγμα ημέρας')} className="text-left active:opacity-70">
+                <p className="dw">{weekdaysShort()[weekdayIndex(d)]}</p>
+                <p className="dn mt-1">{Number(d.slice(8))}</p>
+                {dayTotal(ls) > 0 && <p className="dt">{money(dayTotal(ls))}</p>}
               </button>
               <ul className="min-w-0 flex-1 space-y-1.5">
                 {holiday(d) && <li className="text-xs font-medium text-amber-300">🎉 {holiday(d)}</li>}
@@ -84,7 +85,7 @@ export function Week({ from, to, setRange, lessons, slots, onOpenDay, onAddSlot,
                       <Check size={15} />
                     </button>
                     <button onClick={() => onOpenDay(d)} className="flex min-w-0 flex-1 items-center gap-2 text-left lg:flex-wrap lg:gap-x-2 lg:gap-y-0">
-                      <span className="text-indigo-300 lg:order-1">{l.time}</span>
+                      <span className="mono text-[13px] font-semibold text-[color:var(--ink2)] lg:order-1">{l.time}</span>
                       <span className={`truncate text-slate-100 lg:order-3 lg:basis-full ${l.status === 'cancelled' ? 'line-through opacity-60' : ''}`}>{l.student}</span>
                       {l.slotId && <Repeat size={11} className="shrink-0 text-slate-500 lg:order-1" />}
                       <span className="ml-auto text-slate-400 lg:order-2">{money(l.fee)}</span>
@@ -99,7 +100,7 @@ export function Week({ from, to, setRange, lessons, slots, onOpenDay, onAddSlot,
 
       <section className="lg:mx-auto lg:max-w-2xl">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="flex items-center gap-2 text-base font-semibold text-fg"><Repeat size={16} className="text-indigo-300" /> {tr('Πάγιο πρόγραμμα')}</h2>
+          <h2 className="stamp-title">{tr('Πάγιο πρόγραμμα')}</h2>
           <button onClick={onAddSlot} className="flex items-center gap-1 rounded-full bg-indigo-500/20 px-3 py-1.5 text-sm text-indigo-300 active:scale-95"><Plus size={16} /> {tr('Πάγιο')}</button>
         </div>
         {oneOffs > 0 && (
@@ -110,13 +111,13 @@ export function Week({ from, to, setRange, lessons, slots, onOpenDay, onAddSlot,
             <Repeat size={16} /> {tr('Αποθήκευση αυτής της εβδομάδας ως πάγιο ({0})', oneOffs)}</button>
         )}
         {slots.length === 0 && <p className="rounded-2xl border border-dashed border-fg/10 py-6 text-center text-sm text-slate-500">{tr('Πρόσθεσε ραντεβού που γίνονται κάθε εβδομάδα και θα εμφανίζονται μόνα τους.')}</p>}
-        <ul className="space-y-2">
+        <ul>
           {[...slots].sort((a, b) => a.weekday - b.weekday || a.time.localeCompare(b.time)).map((s) => (
-            <li key={s.id} className="flex items-center gap-3 rounded-2xl bg-slate-800/70 p-3">
-              <span className="w-9 text-center text-xs font-semibold text-indigo-300">{weekdaysShort()[s.weekday]}</span>
+            <li key={s.id} className="stub">
+              <span className="mono w-9 text-center text-xs font-semibold text-[color:var(--ink2)]">{weekdaysShort()[s.weekday]}</span>
               <span className="text-sm text-slate-300">{s.time}</span>
               <span className="flex-1 truncate text-sm font-medium text-fg">{s.student}</span>
-              <span className="text-sm text-emerald-300">{money(s.fee)}</span>
+              <span className="amt text-[color:var(--income)]">{money(s.fee)}</span>
               <button onClick={() => onEditSlot(s)} aria-label={tr('Επεξεργασία')} className="rounded-full bg-fg/5 p-1.5 text-slate-400 active:scale-95"><Pencil size={14} /></button>
             </li>
           ))}
