@@ -1,4 +1,4 @@
-import { ArrowDownCircle, ArrowUpCircle } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import { money } from '../lib/dates'
 import { tr } from '../i18n'
 
@@ -12,31 +12,33 @@ interface Props {
 
 export function BalanceCard({ income, expense, lessonsDone, lessonsTotal, pending }: Props) {
   const net = income - expense
+  const total = income + expense
+  const inShare = total > 0 ? (income / total) * 100 : 50
   return (
-    <div className="rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 p-5 shadow-xl shadow-indigo-950/50">
-      <p className="text-sm text-indigo-100/80">{tr('Καθαρό υπόλοιπο ημέρας')}</p>
-      <p className={`mt-1 text-4xl font-bold tracking-tight ${net < 0 ? 'text-[#fecdd3]' : 'text-white'}`}>{money(net)}</p>
-      <div className="mt-4 grid grid-cols-2 gap-3">
-        <div className="rounded-2xl bg-black/20 p-3">
-          <div className="flex items-center gap-1.5 text-xs text-[#6ee7b7]"><ArrowUpCircle size={14} /> {tr('Έσοδα')}</div>
-          <p className="mt-1 text-lg font-semibold text-[#6ee7b7]">{money(income)}</p>
+    <div className="flow-card">
+      <svg className="wave" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 50 C60 20 120 80 200 50 S340 20 400 50 V90 H0Z" fill="#7de3f4" fillOpacity=".35" />
+        <path d="M0 65 C70 40 130 90 210 62 S340 40 400 66 V90 H0Z" fill="#9ec5ff" fillOpacity=".3" />
+      </svg>
+      <div className="relative">
+        <p className="text-sm text-white/70">{tr('Καθαρό υπόλοιπο ημέρας')}</p>
+        <p className={`font-display mt-1 text-5xl font-bold ${net < 0 ? 'text-[#ffb4c0]' : 'text-white'}`}>{money(net)}</p>
+        <div className="mt-5">
+          <div className="flow-bar">
+            <i style={{ width: `${inShare}%`, background: '#5eead4' }} />
+            <i style={{ width: `${100 - inShare}%`, background: '#fb7185' }} />
+          </div>
+          <div className="mt-2 flex justify-between text-sm">
+            <span className="flex items-center gap-1 text-[#99f6e4]"><ArrowUpRight size={15} /> {tr('Έσοδα')} <b className="font-display ml-1 text-base text-white">{money(income)}</b></span>
+            <span className="flex items-center gap-1 text-[#fda4af]"><ArrowDownRight size={15} /> {tr('Έξοδα')} <b className="font-display ml-1 text-base text-white">{money(expense)}</b></span>
+          </div>
         </div>
-        <div className="rounded-2xl bg-black/20 p-3">
-          <div className="flex items-center gap-1.5 text-xs text-[#fda4af]"><ArrowDownCircle size={14} /> {tr('Έξοδα')}</div>
-          <p className="mt-1 text-lg font-semibold text-[#fda4af]">{money(expense)}</p>
-        </div>
+        {lessonsTotal > 0 && (
+          <p className="mt-4 text-xs text-white/70">
+            {tr('Ραντεβού {0}/{1}', lessonsDone, lessonsTotal)} · {pending > 0 ? tr('Εκκρεμούν {0}', money(pending)) : tr('Όλα πληρώθηκαν ✓')}
+          </p>
+        )}
       </div>
-      {lessonsTotal > 0 && (
-        <div className="mt-3">
-          <div className="mb-1 flex justify-between text-xs text-indigo-100/80">
-            <span>{tr('Ραντεβού {0}/{1}', lessonsDone, lessonsTotal)}</span>
-            <span>{pending > 0 ? tr('Εκκρεμούν {0}', money(pending)) : tr('Όλα πληρώθηκαν ✓')}</span>
-          </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-black/25">
-            <div className="h-full rounded-full bg-[#6ee7b7] transition-all" style={{ width: `${(lessonsDone / lessonsTotal) * 100}%` }} />
-          </div>
-        </div>
-      )}
     </div>
   )
 }

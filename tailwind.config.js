@@ -6,15 +6,14 @@ export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
-      // The accent family is jade green (the same look as the sibling app RoutePal):
-      // the old indigo/violet/purple names stay, only their colours change.
+      // Accent: cobalt blue with a cyan edge ("flow"), income mint, expense coral.
       colors: {
         slate, fg: v('fg'), page: v('page'),
-        indigo: { 100: '#d7f5e8', 300: '#7ee0b8', 400: '#34c995', 500: '#12a77a', 600: '#0b8764', 700: '#086a50' },
-        violet: { 300: '#6ee7d0', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e' },
-        purple: { 700: '#064e3b' },
+        indigo: { 100: '#dbe8ff', 300: '#9ec5ff', 400: '#5b9bff', 500: '#2f6df6', 600: '#2457d6', 700: '#1b45ad' },
+        violet: { 300: '#7de3f4', 500: '#06b6d4', 600: '#0891b2', 700: '#0e7490' },
+        purple: { 700: '#0b1f4d' },
       },
-      fontFamily: { sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'system-ui', 'sans-serif'] },
+      fontFamily: { display: ['"Space Grotesk Variable"', 'Inter', 'system-ui', 'sans-serif'], sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', 'system-ui', 'sans-serif'] },
     },
   },
   plugins: [],

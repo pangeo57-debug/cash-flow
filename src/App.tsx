@@ -165,19 +165,21 @@ export default function App() {
           </button>
         ))}
       </aside>
-      <main className="flex-1 overflow-y-auto px-4 pb-44 safe-t lg:px-8 lg:pb-28">
+      <main className="flex-1 overflow-y-auto px-4 pb-48 safe-t lg:px-8 lg:pb-28">
         <div className="mx-auto w-full lg:max-w-5xl">
         {storageError && <div role="alert" className="mb-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-200">{tr('{0} Κάνε λήψη αντιγράφου ασφαλείας πριν κλείσεις την εφαρμογή.', storageError)}</div>}
         {tab === 'today' ? (
           <div className="space-y-6 lg:grid lg:grid-cols-2 lg:grid-rows-[auto_auto_1fr] lg:items-start lg:gap-x-8 lg:gap-y-6 lg:space-y-0">
-            <header className="lux-hero flex items-center justify-between lg:col-span-2 lg:m-0 lg:rounded-3xl lg:px-4">
-              <button onClick={() => setDate(addDays(date, -1))} aria-label={tr('Προηγούμενη ημέρα')} className="rounded-full bg-white/15 p-2 text-white active:scale-95"><ChevronLeft size={18} /></button>
-              <button onClick={() => setDate(todayISO())} className="text-center">
-                <p className="text-base font-semibold capitalize text-white">{formatLong(date)}</p>
-                {holiday(date) && <p className="text-xs font-medium text-amber-300">{tr('🎉 Αργία: {0}', holiday(date))}</p>}
-                {date !== todayISO() && <p className="text-xs text-emerald-100/90">{tr('Πάτα για σήμερα')}</p>}
+            <header className="flex items-end justify-between lg:col-span-2">
+              <button onClick={() => setDate(todayISO())} className="text-left">
+                <p className="font-display text-[26px] font-bold capitalize leading-none text-fg">{formatLong(date)}</p>
+                {holiday(date) && <p className="mt-1 text-xs font-medium text-amber-300">{tr('🎉 Αργία: {0}', holiday(date))}</p>}
+                {date !== todayISO() && <p className="mt-1 text-xs text-indigo-300">{tr('Πάτα για σήμερα')}</p>}
               </button>
-              <button onClick={() => setDate(addDays(date, 1))} aria-label={tr('Επόμενη ημέρα')} className="rounded-full bg-white/15 p-2 text-white active:scale-95"><ChevronRight size={18} /></button>
+              <div className="flex gap-2">
+                <button onClick={() => setDate(addDays(date, -1))} aria-label={tr('Προηγούμενη ημέρα')} className="rounded-full border border-fg/15 p-2 text-fg active:scale-95"><ChevronLeft size={18} /></button>
+                <button onClick={() => setDate(addDays(date, 1))} aria-label={tr('Επόμενη ημέρα')} className="rounded-full border border-fg/15 p-2 text-fg active:scale-95"><ChevronRight size={18} /></button>
+              </div>
             </header>
             <div className="lg:col-start-1 lg:row-start-2">
   <BalanceCard income={income} expense={expense} lessonsDone={active.length - active.filter((l) => l.status === 'scheduled').length} lessonsTotal={active.length} pending={pending} />
@@ -242,7 +244,7 @@ export default function App() {
         </div>
       )}
 
-      <nav className="lux-nav fixed inset-x-0 bottom-0 z-30 mx-auto grid max-w-lg grid-cols-5 safe-b lg:hidden">
+      <nav className="flow-nav fixed z-30 grid grid-cols-5 lg:hidden">
         {tabs().map(([id, label, Icon]) => (
           <button key={id} onClick={() => setTab(id)} className={`flex flex-col items-center gap-0.5 pt-2.5 text-[11px] font-medium ${tab === id ? 'on' : 'text-slate-500'}`}>
             <Icon size={22} />
