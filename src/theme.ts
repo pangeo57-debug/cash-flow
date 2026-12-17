@@ -27,7 +27,7 @@ export function useTheme() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('light', isLight)
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#f5f2ea' : '#0b0a10')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#ecedf4' : '#0a0d24')
   }, [isLight])
 
   const choose = (p: ThemePref) => {
